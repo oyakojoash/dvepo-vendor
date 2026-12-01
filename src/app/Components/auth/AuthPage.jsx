@@ -7,7 +7,7 @@ import { useMerchantAuth } from "../../Context/MerchantAuthContext";
 import { merchantAuthService } from "../../Services/merchantAuthService";
 
 const inputClass = "mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 disabled:bg-slate-100";
-const portalPaths = new Set(["/", "/products", "/orders", "/messages", "/settings", "/monetization", "/store-application"]);
+const portalPaths = new Set(["/", "/products", "/orders", "/messages", "/settings", "/subscription", "/store-application"]);
 
 function VisibilityIcon({ visible }) {
   return visible ? (

@@ -13,6 +13,8 @@ import { getActiveStories, storyService } from "../Services/storyService";
 
 const StoryContext = createContext(null);
 
+// Stories are a social-commerce discovery surface. Keep future sponsored Story
+// campaigns in a separate advertising system; they must not alter subscription billing.
 export function StoryProvider({ children }) {
   const { merchant, status: authStatus } = useMerchantAuth();
   const [stories, setStories] = useState([]);

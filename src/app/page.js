@@ -19,7 +19,6 @@ const navigation = [
   { name: "Orders", icon: "▤", href: "/orders" },
   { name: "Messages", icon: "✉", href: "/messages" },
   { name: "Stories", icon: "▧" },
-  { name: "Monetization", icon: "↗", href: "/monetization" },
   { name: "Subscription", icon: "◈", href: "/subscription" },
   { name: "Settings", icon: "⚙", href: "/settings" },
 ];
@@ -111,7 +110,7 @@ function HomeDashboard() {
     Orders: "Review and manage customer orders.",
     Messages: "Communicate with customers and Dvepo Administration.",
     Stories: "Create and manage your product stories.",
-    Monetization: "Manage advertising and commission plans.",
+    Subscription: "Manage your merchant plan and commission rate.",
     Settings: "Manage your merchant account preferences.",
   };
 
@@ -216,21 +215,18 @@ function HomeDashboard() {
         <div className="shrink-0 p-4">
           <div className="rounded-xl border border-white/10 bg-white/5 p-4">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-sm font-semibold">Basic plan</span>
-              <span className="rounded-full bg-white/10 px-2 py-1 text-xs text-slate-300">
-                Current
-              </span>
+              <span className="text-sm font-semibold">Merchant subscription</span>
             </div>
 
             <p className="mt-2 text-xs leading-5 text-slate-400">
-              One store with subscriber-only stories.
+              View your current plan and commission rate.
             </p>
 
             <Link
-              href="/monetization"
+              href="/subscription"
               className="mt-3 block w-full rounded-lg bg-white px-3 py-2 text-center text-sm font-semibold text-slate-950 hover:bg-emerald-300"
             >
-              Monetization
+              Manage subscription
             </Link>
           </div>
 
