@@ -1,7 +1,7 @@
 ﻿"use client";
 /* eslint @next/next/no-img-element: off -- product previews use local images and data URLs. */
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useOrders } from "./Context/OrderContext";
 import { useProducts } from "./Context/ProductContext";
@@ -11,10 +11,11 @@ import StoryViewer from "./Components/story/StoryViewer";
 import StoryComposer from "./Components/story/StoryComposer";
 import LogoutButton from "./Components/auth/LogoutButton";
 import { useMerchantAuth } from "./Context/MerchantAuthContext";
+import { settingsService } from "./Services/settingsService";
 
 const navigation = [
   { name: "Dashboard", icon: "⌂", href: "/" },
-  { name: "Stores", icon: "▣", href: "/store-application" },
+  { name: "Store", icon: "▣", href: "/settings" },
   { name: "Products", icon: "◇", href: "/products" },
   { name: "Orders", icon: "▤", href: "/orders" },
   { name: "Messages", icon: "✉", href: "/messages" },
@@ -40,7 +41,24 @@ function HomeDashboard() {
     refreshStories, loadMoreStories, removeStory, recordStoryView,
   } = useStories();
   const { merchant } = useMerchantAuth();
+  const provisioningMerchant = useRef(null);
+  const [storeSetupError, setStoreSetupError] = useState("");
   const [storyActionError, setStoryActionError] = useState("");
+
+  useEffect(() => {
+    if (!merchant?.id) return;
+    if (provisioningMerchant.current?.id !== merchant.id) {
+      provisioningMerchant.current = { id: merchant.id, promise: settingsService.ensureStore() };
+    }
+    const provisioning = provisioningMerchant.current.promise;
+    let active = true;
+    provisioning.then(() => {
+      if (active) setStoreSetupError("");
+    }).catch((error) => {
+      if (active) setStoreSetupError(error.message || "Could not prepare your store. Please try again.");
+    });
+    return () => { active = false; };
+  }, [merchant?.id]);
 
   const pendingOrders = orders.filter(
     (order) => order.orderStatus === "pending"
@@ -105,7 +123,7 @@ function HomeDashboard() {
 
   const pageDescription = {
     Dashboard: "Your business activity at a glance.",
-    Stores: "Manage your merchant store profile and visibility.",
+    Store: "Manage your merchant store profile and visibility.",
     Products: "Manage your product catalogue.",
     Orders: "Review and manage customer orders.",
     Messages: "Communicate with customers and Dvepo Administration.",
@@ -269,6 +287,7 @@ function HomeDashboard() {
         </header>
 
         <main className="mx-auto max-w-7xl space-y-8 p-4 sm:p-8">
+          {storeSetupError && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">{storeSetupError}</p>}
           {/* Page introduction */}
           <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -835,17 +854,7 @@ function HomeDashboard() {
                 {activePage} workspace
               </p>
 
-              {activePage === "Stores" ? (
-                <>
-                  <p className="mt-1 text-sm leading-6 text-emerald-900">
-                    Your store profile, business details, visibility, and operating status are managed in Settings.
-                  </p>
-                  <Link href="/settings" className="mt-3 inline-flex rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800">
-                    Open store profile
-                  </Link>
-                </>
-              ) : (
-                <>
+              <>
                   <p className="mt-1 text-sm leading-6 text-emerald-900">
                     This section is a placeholder in version 1.0. Its dedicated
                     functionality can be built separately without affecting your
@@ -858,8 +867,7 @@ function HomeDashboard() {
                   >
                     Back to dashboard
                   </button>
-                </>
-              )}
+              </>
             </section>
           )}
 

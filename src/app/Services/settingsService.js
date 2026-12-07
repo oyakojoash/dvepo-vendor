@@ -54,6 +54,31 @@ export const settingsService = {
     result.store.banner = settingsImageUrl(result.store.banner);
     return { settings: result, storeAvailable: payload.storeAvailable, staff: payload.staff };
   },
+  async ensureStore() {
+    const current = await this.getSettings();
+    if (current.storeAvailable !== false) return current;
+
+    let response;
+    try {
+      response = await fetch(`${API_BASE_URL}/api/merchant/store`, {
+        method: "POST", credentials: "include", cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(10000),
+      });
+    } catch (cause) {
+      const error = new Error(cause?.name === "TimeoutError" ? "Store setup took too long to respond. Try again." : "Could not reach the store setup service. Check your connection and try again.");
+      error.cause = cause;
+      throw error;
+    }
+    let payload = {};
+    try { payload = await response.json(); } catch { /* Use a status-based message below. */ }
+    if (!response.ok) {
+      const error = new Error(payload.message || (response.status === 401 ? "Your merchant session has expired. Sign in again." : "Could not set up your store. Please try again."));
+      error.status = response.status;
+      throw error;
+    }
+    return this.getSettings();
+  },
   async saveSettings(section, value) {
     const settings = { ...value };
     if (section === "delivery") settings.areas = String(settings.areas || "").split(",").map((area) => area.trim()).filter(Boolean);

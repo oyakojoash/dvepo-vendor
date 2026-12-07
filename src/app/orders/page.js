@@ -499,8 +499,8 @@ export default function VendorOrdersPage() {
                 <textarea value={paymentInstruction} onChange={(event) => setPaymentInstruction(event.target.value)} maxLength={2000} className="w-full rounded border border-gray-300 p-2" placeholder="Instructions for paying the Merchant" />
                 <input value={paymentLink} onChange={(event) => setPaymentLink(event.target.value)} maxLength={2048} className="w-full rounded border border-gray-300 p-2" placeholder="https:// payment link (optional)" />
                 <button type="button" onClick={async () => { const ok = await updatePaymentInstructions(selectedOrder.id, paymentInstruction, paymentLink); setActionMessage(ok ? 'Payment instructions saved.' : 'Could not save payment instructions.'); }} className="rounded border border-indigo-300 px-4 py-2 text-sm font-semibold text-indigo-800">Save payment instructions</button>
-                {selectedOrder.paymentSentAt && !selectedOrder.paymentReceivedAt && <button type="button" onClick={async () => { const ok = await markPaymentReceived(selectedOrder.id); setActionMessage(ok ? 'Payment Received recorded.' : 'Payment Sent is not recorded yet.'); }} className="ml-2 rounded bg-emerald-700 px-4 py-2 text-sm font-semibold text-white">Payment Received</button>}
-                {selectedOrder.paymentReceivedAt && <p className="text-sm text-emerald-800">Payment confirmed</p>}
+                {selectedOrder.paymentSentAt && !selectedOrder.paymentReceivedAt && <button type="button" onClick={async () => { const ok = await markPaymentReceived(selectedOrder.id); setActionMessage(ok ? 'Your manual confirmation of payment receipt was recorded.' : 'Payment Sent is not recorded yet.'); }} className="ml-2 rounded bg-emerald-700 px-4 py-2 text-sm font-semibold text-white">Confirm Payment Received</button>}
+                {selectedOrder.paymentReceivedAt && <p className="text-sm text-emerald-800">Merchant confirmed receipt</p>}
               </div>
             </section>
           </div>

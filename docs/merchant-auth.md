@@ -10,6 +10,6 @@ NEXT_PUBLIC_API_URL=http://localhost:5000
 
 Restart the Next.js development server after changing this value. The frontend origin must be allowed by backend CORS; the backend currently allows `http://localhost:3000`.
 
-The login and registration pages are `/login` and `/register`. Other application routes require a restored merchant session. The shared auth provider calls `GET /api/merchant-auth/me` on load and makes only the safe merchant profile fields available to client UI. This client-side route gate improves navigation but does not authorize backend data access; every future protected API request must still be authorized by the server.
+The login and registration pages are `/login` and `/register`. Other protected portal routes require a restored merchant session. The shared auth provider calls `GET /api/merchant-auth/me` on load and makes only the safe merchant profile fields available to client UI. This client-side route gate improves navigation but does not authorize backend data access; every future protected API request must still be authorized by the server.
 
 Local end-to-end verification requires the backend API and its own required runtime configuration to be available. The frontend setup does not start the backend or configure its database.
